@@ -1,0 +1,71 @@
+/* global.css */
+/* Modern Dark-themed variables matching Chrome DevTools network tab */
+:root {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d30;
+  --bg-hover: #37373d;
+  --text-primary: #f1f1f1;
+  --text-secondary: #aaaaaa;
+  --border-color: #3e3e42;
+  
+  /* Chrome DevTools-like Phase Colors */
+  --phase-dns: #007acc;      /* Teal/Blue */
+  --phase-tcp: #e6a23c;      /* Orange */
+  --phase-tls: #b152e2;      /* Purple */
+  --phase-ttfb: #67c23a;     /* Green */
+  --phase-download: #409eff; /* Light Blue */
+  
+  /* Status Colors */
+  --status-online: #4caf50;
+  --status-offline: #f44336;
+  
+  /* Warning & Limit Colors */
+  --bg-warning: #3a2d1a;
+  --border-warning: #e6a23c;
+  --text-warning: #ffb03a;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  /* Use strict Times New Roman with 12pt font size throughout the application */
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: 12pt !important;
+  line-height: 1.4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ensure all interactive and layout components inherit font styling */
+button, input, select, textarea, table, tr, td, th {
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: 12pt !important;
+  color: inherit;
+}
+
+/* Custom Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-hover);
+}

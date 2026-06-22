@@ -1,0 +1,475 @@
+/* monitor.css */
+
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 15px;
+  background-color: var(--bg-primary);
+  gap: 15px;
+}
+
+/* Header Banner */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.app-title {
+  font-size: 14pt;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* TOP CONTROL PANEL */
+.console-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.action-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: #666;
+}
+
+.action-btn:active {
+  background-color: #444;
+}
+
+/* Filter Strip */
+.filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  color: #409eff;
+  border-bottom: 2px solid #409eff;
+  font-weight: bold;
+}
+
+/* Threshold Form */
+.threshold-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--text-secondary);
+}
+
+.form-input {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+  width: 100px;
+  text-align: right;
+  border-radius: 3px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #409eff;
+}
+
+/* CENTER DIAGNOSTICS AREA */
+.diagnostics-stage {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 15px;
+  flex-grow: 1;
+}
+
+@media (max-width: 1024px) {
+  .diagnostics-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* LEFT: ConnectionStatusCardPanel */
+.connection-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kpi-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-title {
+  font-size: 10pt;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.kpi-value {
+  font-size: 16pt;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-dot.online {
+  background-color: var(--status-online);
+  box-shadow: 0 0 8px var(--status-online);
+}
+
+.status-dot.offline {
+  background-color: var(--status-offline);
+  box-shadow: 0 0 8px var(--status-offline);
+}
+
+.grade-excellent { color: #67c23a; }
+.grade-good { color: #409eff; }
+.grade-poor { color: #e6a23c; }
+.grade-verypoor { color: #f44336; }
+
+/* Snapshots Container */
+.snapshots-card {
+  flex-grow: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 250px;
+}
+
+.snapshot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.snapshot-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 11pt;
+}
+
+.snapshot-name {
+  cursor: pointer;
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snapshot-name:hover {
+  text-decoration: underline;
+  color: #409eff;
+}
+
+.snapshot-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.snapshot-delete-btn:hover {
+  color: var(--status-offline);
+}
+
+/* RIGHT: ResourceWaterfallDataGrid */
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 480px;
+}
+
+.grid-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-input {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 3px 8px;
+  border-radius: 3px;
+  width: 200px;
+}
+
+.grid-wrapper {
+  overflow: auto;
+  flex-grow: 1;
+}
+
+.dense-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dense-table th {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-tertiary);
+  border-bottom: 2px solid var(--border-color);
+  padding: 6px 8px;
+  color: var(--text-secondary);
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.dense-table th:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.dense-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+  font-size: 11pt;
+}
+
+/* Highlight warning states */
+.row-warning {
+  background-color: var(--bg-warning) !important;
+  color: var(--text-warning);
+}
+
+.row-warning td {
+  border-bottom-color: var(--border-warning);
+}
+
+.resource-name-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: bold;
+}
+
+/* Waterfall Timeline SVG */
+.waterfall-cell {
+  width: 150px;
+  padding: 2px 4px !important;
+}
+
+.waterfall-svg {
+  width: 100%;
+  height: 16px;
+  background-color: var(--bg-tertiary);
+  border-radius: 2px;
+  display: block;
+}
+
+/* CHARTS PANEL */
+.charts-panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.charts-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.chart-tab-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.chart-tab-btn.active {
+  background-color: #409eff;
+  border-color: #409eff;
+  color: #fff;
+}
+
+.chart-container {
+  height: 250px;
+  width: 100%;
+}
+
+.chart-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* BOTTOM TELEMETRY HUD */
+.telemetry-hud {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.telemetry-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 10pt;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-weight: bold;
+}
+
+/* Legend inside Table */
+.legend-container {
+  display: flex;
+  gap: 10px;
+  font-size: 10pt;
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-color {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+}
+
+.legend-dns { background-color: var(--phase-dns); }
+.legend-tcp { background-color: var(--phase-tcp); }
+.legend-tls { background-color: var(--phase-tls); }
+.legend-ttfb { background-color: var(--phase-ttfb); }
+.legend-download { background-color: var(--phase-download); }
+
+/* Empty state styling */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+  gap: 8px;
+  padding: 40px;
+}
